@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dada Haber — Ana Sayfa v2 (Tasarım Prototipi)</title>
+  <meta name="description" content="Dada Haber arayüz prototipi v2 — örnek içerikli tasarım çalışması.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/dh-tokens.css">
+  <link rel="stylesheet" href="assets/css/dh-ui.css">
+  <link rel="stylesheet" href="assets/css/dh-v2.css">
+</head>
+<body class="dh-v2">
+
+<!-- İkon sprite -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 4 4 3-3 2 2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.7v.3"/><circle cx="12" cy="16.8" r="0.5" fill="currentColor"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M20 4v4h-4M4 20v-4h4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.2 10.8 7-4.2m-7 6.8 7 4.2"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4-6 4V4.5a.5.5 0 0 1 .5-.5Z"/></symbol>
+  <symbol id="i-social-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.3 3H20l-5.9 6.8L21 21h-5.5l-4.3-5.6L6.3 21H3.5l6.3-7.3L3 3h5.6l3.9 5.2L17.3 3Zm-1 16.2h1.5L7.8 4.7H6.2l10.1 14.5Z"/></symbol>
+  <symbol id="i-social-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2L10 15.2Z"/></symbol>
+  <symbol id="i-social-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- 1) Topbar -->
+<div class="dh-topbar">
+  <div class="dh-container">
+    <span class="dh-topbar__date">3 Temmuz 2026, Cuma</span>
+    <span class="dh-topbar__item">İstanbul <strong>27°</strong> az bulutlu</span>
+    <ul class="dh-topbar__list">
+      <li class="dh-topbar__item">Dolar <strong>41,26</strong> <span class="dh-topbar__up">▲</span></li>
+      <li class="dh-topbar__item">Euro <strong>44,80</strong> <span class="dh-topbar__down">▼</span></li>
+      <li class="dh-topbar__item">Altın (gr) <strong>3.140</strong> <span class="dh-topbar__up">▲</span></li>
+      <li><span class="dh-topbar__tag">Örnek veri</span></li>
+    </ul>
+    <ul class="v2-topbar-formats" aria-label="Format modülleri">
+      <li><a href="podcast-v1.html">Haber Dinle</a></li>
+      <li><a href="#">Foto Fokus</a></li>
+      <li><a href="video-v1.html">Video Galeri</a></li>
+      <li><a href="#">İnfografik</a></li>
+      <li><a href="podcast-v1.html">Podcast</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 2) Header -->
+<header class="dh-header" data-header>
+  <div class="dh-container dh-header__inner">
+    <a class="dh-logo" href="index-v2.html">Dada<b>Haber</b></a>
+    <nav class="dh-nav" aria-label="Ana menü">
+      <ul class="dh-nav__list">
+        <li><a class="dh-nav__link is-active" href="index-v2.html">Gündem</a></li>
+        <li><a class="dh-nav__link" href="#">Spor</a></li>
+        <li><a class="dh-nav__link" href="#">Ekonomi</a></li>
+        <li><a class="dh-nav__link" href="kategori-savunma-v1.html">Savunma</a></li>
+        <li><a class="dh-nav__link" href="#">Dünya</a></li>
+        <li><a class="dh-nav__link" href="#">Kültür-Sanat</a></li>
+        <li><a class="dh-nav__link" href="#">Sağlık</a></li>
+        <li><a class="dh-nav__link" href="#">Teknoloji</a></li>
+        <li><a class="dh-nav__link" href="https://dadamutfak.com/">Yemek</a></li>
+      </ul>
+    </nav>
+    <div class="dh-header__actions">
+      <button class="dh-iconbtn" type="button" aria-label="Ara"><svg><use href="#i-search"/></svg></button>
+      <button class="dh-iconbtn" type="button" aria-label="Tema değiştir" data-theme-toggle><svg><use href="#i-moon"/></svg></button>
+      <a class="dh-listen-cta" href="podcast-v1.html"><svg><use href="#i-headphones"/></svg>Haber Dinle</a>
+      <button class="dh-iconbtn dh-burger" type="button" aria-label="Menüyü aç" aria-expanded="false" data-drawer-open><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobil menü çekmecesi -->
+<div class="dh-drawer" data-drawer>
+  <div class="dh-drawer__scrim" data-drawer-close></div>
+  <div class="dh-drawer__panel" role="dialog" aria-label="Menü">
+    <div class="dh-drawer__head">
+      <a class="dh-logo" href="index-v2.html">Dada<b>Haber</b></a>
+      <button class="dh-iconbtn" type="button" aria-label="Menüyü kapat" data-drawer-close><svg><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Mobil menü">
+      <a class="dh-drawer__link" href="index-v2.html"><i style="--cat:var(--cat-gundem)"></i>Gündem</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-spor)"></i>Spor</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-ekonomi)"></i>Ekonomi</a>
+      <a class="dh-drawer__link" href="kategori-savunma-v1.html"><i style="--cat:var(--cat-savunma)"></i>Savunma</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-dunya)"></i>Dünya</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-kultur)"></i>Kültür-Sanat</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-saglik)"></i>Sağlık</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-teknoloji)"></i>Teknoloji</a>
+      <a class="dh-drawer__link" href="https://dadamutfak.com/"><i style="--cat:#E14827"></i>Yemek</a>
+      <a class="dh-drawer__link" href="podcast-v1.html"><i style="--cat:var(--dh-accent)"></i>Haber Dinle</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-kultur)"></i>Foto Fokus</a>
+      <a class="dh-drawer__link" href="video-v1.html"><i style="--cat:var(--cat-dunya)"></i>Video Galeri</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-ekonomi)"></i>İnfografik</a>
+      <a class="dh-drawer__link" href="podcast-v1.html"><i style="--cat:var(--dh-navy)"></i>Podcast</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-dogrulama-vurgu)"></i>Dada Doğruluyor</a>
+    </nav>
+    <p class="dh-drawer__foot">Bu sayfa örnek içerik barındıran tasarım prototipidir.</p>
+  </div>
+</div>
+
+<!-- 3) Son dakika şeridi -->
+<div class="dh-breaking">
+  <div class="dh-container">
+    <span class="dh-breaking__label"><span class="dh-breaking__dot"></span>Son Dakika</span>
+    <div class="dh-breaking__viewport">
+      <div class="dh-breaking__track">
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Dijital haber platformları için yeni yayın ilkeleri taslağı görüşe açıldı</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Kent içi ulaşımda elektrikli dönüşüm takvimi güncellendi</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Yerli yazılım girişimlerine yönelik destek programı duyuruldu</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Yenilenebilir enerji kurulu gücünde yeni hedefler açıklandı</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Eğitimde dijital okuryazarlık müfredatı pilot uygulamaya geçiyor</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Dijital haber platformları için yeni yayın ilkeleri taslağı görüşe açıldı</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Kent içi ulaşımda elektrikli dönüşüm takvimi güncellendi</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Yerli yazılım girişimlerine yönelik destek programı duyuruldu</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Yenilenebilir enerji kurulu gücünde yeni hedefler açıklandı</a>
+        <a class="dh-breaking__item" href="haber-detay-v1.html">Örnek başlık: Eğitimde dijital okuryazarlık müfredatı pilot uygulamaya geçiyor</a>
+      </div>
+    </div>
+    <a class="dh-breaking__all" href="#">Tümü</a>
+  </div>
+</div>
+
+<main>
+
+  <!-- 4) Hero grid + Gündemin 5 Başlığı -->
+  <section class="dh-section" aria-label="Manşet">
+    <div class="dh-container">
+      <div class="dh-hero-grid">
+        <a class="dh-card--hero" href="haber-detay-v1.html">
+          <div class="dh-media ph ph--navy" role="img" aria-label="Örnek manşet görseli"></div>
+          <div class="dh-card--hero__body">
+            <span class="dh-badge dh-badge--solid badge--gundem">Gündem</span>
+            <h1 class="dh-card--hero__title">Türkiye'de Dijital Haber Tüketimi Yeni Bir Eşiğe Giriyor</h1>
+            <p class="dh-card--hero__spot">Örnek spot: Okurların haberle kurduğu ilişki hız, güven ve kişiselleştirme ekseninde yeniden şekilleniyor; yayıncılar format çeşitliliğine yöneliyor.</p>
+            <div class="dh-meta">
+              <span><svg><use href="#i-clock"/></svg>25 dk önce</span><span class="sep">•</span>
+              <span>6 dk okuma</span><span class="sep">•</span>
+              <span><svg><use href="#i-mic"/></svg>Sesli anlatım</span>
+            </div>
+          </div>
+        </a>
+        <div class="dh-hero-side">
+          <a class="dh-card--compact" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--b ph--ekonomi"></div>
+            <div class="dh-card--compact__body">
+              <span class="dh-badge badge--ekonomi">Ekonomi</span>
+              <h2 class="dh-card--compact__title">Örnek başlık: Kentsel lojistikte mikro dağıtım merkezleri dönemi başlıyor</h2>
+              <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>1 sa önce</span><span class="sep">•</span><span>4 dk</span></div>
+            </div>
+          </a>
+          <a class="dh-card--compact" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--c ph--dunya"></div>
+            <div class="dh-card--compact__body">
+              <span class="dh-badge badge--dunya">Dünya</span>
+              <h2 class="dh-card--compact__title">Örnek başlık: Uluslararası iklim müzakerelerinde yeni tur takvimi netleşti</h2>
+              <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>2 sa önce</span><span class="sep">•</span><span>5 dk</span></div>
+            </div>
+          </a>
+          <a class="dh-card--compact" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--teknoloji"></div>
+            <div class="dh-card--compact__body">
+              <span class="dh-badge badge--teknoloji">Teknoloji</span>
+              <h2 class="dh-card--compact__title">Örnek başlık: Yapay zekâ destekli haber özetleme araçları yaygınlaşıyor</h2>
+              <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>3 sa önce</span><span class="sep">•</span><span><svg><use href="#i-cam"/></svg>Video</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="dh-top5">
+        <p class="dh-top5__head">Gündemin 5 Başlığı</p>
+        <div class="dh-top5__list">
+          <a class="dh-card--text" href="haber-detay-v1.html">
+            <span class="dh-card--text__no">1</span>
+            <span class="dh-card--text__body">
+              <span class="dh-card--text__title">Örnek başlık: Dijital yayıncılıkta güven tartışması derinleşiyor</span>
+              <span class="dh-meta"><span>Gündem</span></span>
+            </span>
+          </a>
+          <a class="dh-card--text" href="haber-detay-v1.html">
+            <span class="dh-card--text__no">2</span>
+            <span class="dh-card--text__body">
+              <span class="dh-card--text__title">Örnek başlık: Enerji verimliliği paketi meclis gündeminde</span>
+              <span class="dh-meta"><span>Ekonomi</span></span>
+            </span>
+          </a>
+          <a class="dh-card--text" href="haber-detay-v1.html">
+            <span class="dh-card--text__no">3</span>
+            <span class="dh-card--text__body">
+              <span class="dh-card--text__title">Örnek başlık: Savunma sanayisinde ihracat görüşmeleri sürüyor</span>
+              <span class="dh-meta"><span>Savunma</span></span>
+            </span>
+          </a>
+          <a class="dh-card--text" href="haber-detay-v1.html">
+            <span class="dh-card--text__no">4</span>
+            <span class="dh-card--text__body">
+              <span class="dh-card--text__title">Örnek başlık: Bölgesel diplomasi trafiğinde yoğun hafta</span>
+              <span class="dh-meta"><span>Dünya</span></span>
+            </span>
+          </a>
+          <a class="dh-card--text" href="haber-detay-v1.html">
+            <span class="dh-card--text__no">5</span>
+            <span class="dh-card--text__body">
+              <span class="dh-card--text__title">Örnek başlık: Transfer döneminde kulüplerden art arda açıklamalar</span>
+              <span class="dh-meta"><span>Spor</span></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Dada Özet -->
+  <section class="dh-ozet dh-section v2-dark" aria-label="Dada Özet" data-carousel>
+    <div class="dh-container">
+      <div class="v2-sechead">
+        <span class="v2-eyebrow">Hızlı Bakış · 7 Gelişme</span>
+        <div class="v2-titlewrap"><h2 class="v2-title">Dada Özet</h2></div>
+        <div class="v2-tools">
+          <a class="v2-more" href="#">Tüm özet <svg><use href="#i-arrow-r"/></svg></a>
+          <div class="dh-scroll-nav">
+            <button type="button" aria-label="Geri kaydır" data-carousel-prev><svg><use href="#i-chev-l"/></svg></button>
+            <button type="button" aria-label="İleri kaydır" data-carousel-next><svg><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <p class="v2-lead">Günün gelişmeleri, tek cümlelik kartlarla — 2 dakikada gündemi yakala.</p>
+      </div>
+      <div class="dh-scroll" data-carousel-track style="grid-auto-columns: min(300px, 78vw);">
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">1</span>
+          <p class="dh-ozet-card__text">Örnek özet: Dijital haber platformlarına yönelik yeni yayın ilkeleri taslağı sektörün görüşüne açıldı.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">2</span>
+          <p class="dh-ozet-card__text">Örnek özet: Yenilenebilir enerji yatırımlarında öncelikli bölge listesi güncellendi.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">3</span>
+          <p class="dh-ozet-card__text">Örnek özet: Savunma sanayisi ihracatında yeni iş birliği görüşmeleri gündemde.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">4</span>
+          <p class="dh-ozet-card__text">Örnek özet: Büyükşehirlerde toplu ulaşım entegrasyonu için ortak bilet çalışması ilerliyor.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">5</span>
+          <p class="dh-ozet-card__text">Örnek özet: Yapay zekâ destekli içerik üretiminde etik rehber taslağı tartışılıyor.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">6</span>
+          <p class="dh-ozet-card__text">Örnek özet: Kültür sezonunda sahne sanatlarına yönelik destek programı açıklandı.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+        <article class="dh-ozet-card">
+          <span class="dh-ozet-card__no">7</span>
+          <p class="dh-ozet-card__text">Örnek özet: Sağlıkta dijital randevu sisteminde yeni sürüm pilot illerde devrede.</p>
+          <a class="dh-ozet-card__link" href="haber-detay-v1.html">Detayı oku <svg><use href="#i-arrow-r"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) Gündemini Seç -->
+  <section class="dh-topics dh-section" aria-label="Gündemini Seç">
+    <div class="dh-container dh-topics__inner">
+      <div>
+        <h2 class="dh-topics__title">Gündemini <em>sen seç</em></h2>
+        <p class="dh-topics__desc">İlgilendiğin kategorileri işaretle; ana sayfa akışında sana özel vurgular görünsün. Seçimin bu cihazda saklanır.</p>
+      </div>
+      <div class="dh-chips" role="group" aria-label="Kategori seçimi">
+        <button class="dh-chip" type="button" data-topic="gundem"><i style="--cat:var(--cat-gundem)"></i>Gündem</button>
+        <button class="dh-chip" type="button" data-topic="siyaset"><i style="--cat:var(--cat-siyaset)"></i>Siyaset</button>
+        <button class="dh-chip" type="button" data-topic="ekonomi"><i style="--cat:var(--cat-ekonomi)"></i>Ekonomi</button>
+        <button class="dh-chip" type="button" data-topic="dunya"><i style="--cat:var(--cat-dunya)"></i>Dünya</button>
+        <button class="dh-chip" type="button" data-topic="savunma"><i style="--cat:var(--cat-savunma)"></i>Savunma</button>
+        <button class="dh-chip" type="button" data-topic="teknoloji"><i style="--cat:var(--cat-teknoloji)"></i>Teknoloji</button>
+        <button class="dh-chip" type="button" data-topic="spor"><i style="--cat:var(--cat-spor)"></i>Spor</button>
+        <button class="dh-chip" type="button" data-topic="kultur"><i style="--cat:var(--cat-kultur)"></i>Kültür</button>
+        <button class="dh-chip" type="button" data-topic="saglik"><i style="--cat:var(--cat-saglik)"></i>Sağlık</button>
+        <p class="dh-topics__note" data-topics-note>Seçimin yalnızca bu tarayıcıda, localStorage'da tutulur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) Video alanı -->
+  <section class="dh-video-sec dh-section" aria-label="Video">
+    <div class="dh-container">
+      <div class="v2-sechead sec--gundem">
+        <span class="v2-eyebrow">Video Merkezi</span>
+        <div class="v2-titlewrap"><h2 class="v2-title">Dada Video</h2></div>
+        <div class="v2-tools">
+          <a class="v2-more" href="video-v1.html">Video merkezine git <svg><use href="#i-arrow-r"/></svg></a>
+        </div>
+        <p class="v2-lead">Günün öne çıkan görüntülü haberleri ve dikey videolar.</p>
+      </div>
+      <div class="dh-video-grid">
+        <a class="dh-video-main dh-card--video" href="video-v1.html">
+          <div class="dh-media ph ph--b ph--navy"></div>
+          <span class="dh-play"><svg><use href="#i-play"/></svg></span>
+          <span class="dh-duration">08:24</span>
+          <div class="dh-video-main__body">
+            <span class="dh-badge dh-badge--solid badge--gundem">Video Haber</span>
+            <h3 class="dh-video-main__title">Örnek video: Haber merkezlerinde yapay zekâ dönüşümü nasıl ilerliyor?</h3>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>Bugün 10:30</span><span class="sep">•</span><span>Örnek Editör</span></div>
+          </div>
+        </a>
+        <div class="dh-video-list">
+          <a class="dh-video-item dh-card--video" href="video-v1.html">
+            <div class="dh-media ph ph--ekonomi"><span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span><span class="dh-duration">04:12</span></div>
+            <div>
+              <h3 class="dh-video-item__title">Örnek video: Enerji dönüşümünde saha turu — güneş sahaları</h3>
+              <div class="dh-meta"><span>Ekonomi</span><span class="sep">•</span><span>Dün</span></div>
+            </div>
+          </a>
+          <a class="dh-video-item dh-card--video" href="video-v1.html">
+            <div class="dh-media ph ph--c ph--savunma"><span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span><span class="dh-duration">06:48</span></div>
+            <div>
+              <h3 class="dh-video-item__title">Örnek video: Savunma teknolojilerinde test süreçleri anlatımı</h3>
+              <div class="dh-meta"><span>Savunma</span><span class="sep">•</span><span>Dün</span></div>
+            </div>
+          </a>
+          <a class="dh-video-item dh-card--video" href="video-v1.html">
+            <div class="dh-media ph ph--b ph--spor"><span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span><span class="dh-duration">03:05</span></div>
+            <div>
+              <h3 class="dh-video-item__title">Örnek video: Haftanın maç özetleri ve öne çıkan anlar</h3>
+              <div class="dh-meta"><span>Spor</span><span class="sep">•</span><span>2 gün önce</span></div>
+            </div>
+          </a>
+          <a class="dh-video-item dh-card--video" href="video-v1.html">
+            <div class="dh-media ph ph--kultur"><span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span><span class="dh-duration">05:31</span></div>
+            <div>
+              <h3 class="dh-video-item__title">Örnek video: Sezonun merak edilen sahne yapımları</h3>
+              <div class="dh-meta"><span>Kültür</span><span class="sep">•</span><span>3 gün önce</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="dh-vertical-strip" data-carousel>
+        <p class="dh-vertical-strip__label">Dikey Video
+          <span class="dh-scroll-nav" style="margin-left:auto">
+            <button type="button" aria-label="Geri kaydır" data-carousel-prev><svg><use href="#i-chev-l"/></svg></button>
+            <button type="button" aria-label="İleri kaydır" data-carousel-next><svg><use href="#i-chev-r"/></svg></button>
+          </span>
+        </p>
+        <div class="dh-scroll" data-carousel-track>
+          <a class="dh-card--vertical" href="video-v1.html">
+            <div class="dh-media ph ph--gundem"></div>
+            <span class="dh-duration">0:45</span>
+            <div class="dh-card--vertical__body">
+              <span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span>
+              <h3 class="dh-card--vertical__title">Örnek: 60 saniyede bugünün gündemi</h3>
+            </div>
+          </a>
+          <a class="dh-card--vertical" href="video-v1.html">
+            <div class="dh-media ph ph--b ph--teknoloji"></div>
+            <span class="dh-duration">0:58</span>
+            <div class="dh-card--vertical__body">
+              <span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span>
+              <h3 class="dh-card--vertical__title">Örnek: Yeni nesil pil teknolojisi 3 soruda</h3>
+            </div>
+          </a>
+          <a class="dh-card--vertical" href="video-v1.html">
+            <div class="dh-media ph ph--c ph--dunya"></div>
+            <span class="dh-duration">0:52</span>
+            <div class="dh-card--vertical__body">
+              <span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span>
+              <h3 class="dh-card--vertical__title">Örnek: Haftanın dünya turu — 5 gelişme</h3>
+            </div>
+          </a>
+          <a class="dh-card--vertical" href="video-v1.html">
+            <div class="dh-media ph ph--ekonomi"></div>
+            <span class="dh-duration">0:40</span>
+            <div class="dh-card--vertical__body">
+              <span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span>
+              <h3 class="dh-card--vertical__title">Örnek: Bütçe kavramları — tek dakikada</h3>
+            </div>
+          </a>
+          <a class="dh-card--vertical" href="video-v1.html">
+            <div class="dh-media ph ph--b ph--saglik"></div>
+            <span class="dh-duration">0:49</span>
+            <div class="dh-card--vertical__body">
+              <span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span>
+              <h3 class="dh-card--vertical__title">Örnek: Günlük sağlık notları — kısa anlatım</h3>
+            </div>
+          </a>
+          <a class="dh-card--vertical" href="video-v1.html">
+            <div class="dh-media ph ph--spor"></div>
+            <span class="dh-duration">0:37</span>
+            <div class="dh-card--vertical__body">
+              <span class="dh-play dh-play--sm"><svg><use href="#i-play"/></svg></span>
+              <h3 class="dh-card--vertical__title">Örnek: Günün transfer kulisi — özet</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reklam placeholder -->
+  <div class="dh-container" style="padding-top: var(--space-6)">
+    <div class="dh-adslot"><span>Reklam Alanı — Örnek</span><small>970×110 · Bu prototipte reklam yalnızca yer tutucudur</small></div>
+  </div>
+
+  <!-- 8) Kategori blokları -->
+  <section aria-label="Kategoriler">
+    <div class="dh-container">
+
+      <!-- Gündem -->
+      <div class="dh-catblock" data-cat-block="gundem">
+        <div class="v2-sechead sec--gundem">
+          <span class="v2-eyebrow">Günün Akışı</span>
+          <div class="v2-titlewrap">
+            <h2 class="v2-title">Gündem</h2>
+            <span class="dh-interest-flag">İlgini çekebilir</span>
+          </div>
+          <div class="v2-tools">
+            <a class="v2-more" href="#">Tümünü gör <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </div>
+        <div class="dh-catblock__grid">
+          <a class="dh-catblock__lead" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--gundem"></div>
+            <span class="dh-badge badge--gundem">Gündem</span>
+            <h3 class="dh-catblock__lead-title">Örnek başlık: Kentlerde afet hazırlık planları yeniden ele alınıyor</h3>
+            <p class="dh-catblock__lead-spot">Örnek spot: Yerel yönetimler ve uzmanlar, hazırlık süreçlerinin güncellenen ihtiyaçlara göre gözden geçirilmesini tartışıyor.</p>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>1 sa önce</span><span class="sep">•</span><span>5 dk</span><span class="sep">•</span><span>Örnek Ajans</span></div>
+          </a>
+          <div class="dh-catblock__list dh-catblock__list--scroll">
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--gundem"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Şehir içi hava kalitesi izleme ağı genişletiliyor</h3>
+                <div class="dh-meta"><span>2 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--gundem"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Gönüllülük programlarına başvurular başladı</h3>
+                <div class="dh-meta"><span>3 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--gundem"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Tarihi merkezlerde yaya öncelikli düzenleme pilotu</h3>
+                <div class="dh-meta"><span>4 sa önce</span><span class="sep">•</span><span><svg><use href="#i-gallery"/></svg>Galeri</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--gundem"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Kütüphanelerde gece açık salon uygulaması yayılıyor</h3>
+                <div class="dh-meta"><span>5 sa önce</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ekonomi -->
+      <div class="dh-catblock" data-cat-block="ekonomi">
+        <div class="v2-sechead sec--ekonomi">
+          <span class="v2-eyebrow">Piyasa &amp; İş Dünyası</span>
+          <div class="v2-titlewrap">
+            <h2 class="v2-title">Ekonomi</h2>
+            <span class="dh-interest-flag">İlgini çekebilir</span>
+          </div>
+          <div class="v2-tools">
+            <a class="v2-more" href="#">Tümünü gör <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </div>
+        <div class="dh-catblock__grid">
+          <a class="dh-catblock__lead" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--b ph--ekonomi"></div>
+            <span class="dh-badge badge--ekonomi">Ekonomi</span>
+            <h3 class="dh-catblock__lead-title">Örnek başlık: KOBİ'lere yönelik dijitalleşme destek paketi tanıtıldı</h3>
+            <p class="dh-catblock__lead-spot">Örnek spot: Yeni paketin, üretimden e-ticarete uzanan geniş bir alanda dönüşümü hızlandırması hedefleniyor.</p>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>2 sa önce</span><span class="sep">•</span><span>4 dk</span><span class="sep">•</span><span>Örnek Ajans</span></div>
+          </a>
+          <div class="dh-catblock__list dh-catblock__list--scroll">
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--ekonomi"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Lojistik sektöründe yeşil dönüşüm yatırımları artıyor</h3>
+                <div class="dh-meta"><span>3 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--ekonomi"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Tarım teknolojilerinde genç girişimci dalgası</h3>
+                <div class="dh-meta"><span>4 sa önce</span><span class="sep">•</span><span><svg><use href="#i-mic"/></svg>Sesli</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--ekonomi"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Perakendede sezon indirimleri takvimi belli oldu</h3>
+                <div class="dh-meta"><span>6 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--ekonomi"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: İstihdam programlarında yeni dönem başvuruları</h3>
+                <div class="dh-meta"><span>7 sa önce</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Savunma -->
+      <div class="dh-catblock" data-cat-block="savunma">
+        <div class="v2-sechead sec--savunma">
+          <span class="v2-eyebrow">Savunma Sanayii</span>
+          <div class="v2-titlewrap">
+            <h2 class="v2-title">Savunma</h2>
+            <span class="dh-interest-flag">İlgini çekebilir</span>
+          </div>
+          <div class="v2-tools">
+            <a class="v2-more" href="kategori-savunma-v1.html">Tümünü gör <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </div>
+        <div class="dh-catblock__grid">
+          <a class="dh-catblock__lead" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--savunma"></div>
+            <span class="dh-badge badge--savunma">Savunma</span>
+            <h3 class="dh-catblock__lead-title">Örnek başlık: Yerli savunma sanayisinde Ar-Ge yatırımları gündemde</h3>
+            <p class="dh-catblock__lead-spot">Örnek spot: Sektör temsilcileri, tasarımdan seri üretime uzanan süreçlerde yerlileşme oranının artırılmasını değerlendiriyor.</p>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>1 sa önce</span><span class="sep">•</span><span>6 dk</span><span class="sep">•</span><span>Örnek Ajans</span></div>
+          </a>
+          <div class="dh-catblock__list dh-catblock__list--scroll">
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--savunma"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: İnsansız sistemlerde test takvimi açıklandı</h3>
+                <div class="dh-meta"><span>2 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--savunma"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Deniz platformlarında modernizasyon çalışmaları</h3>
+                <div class="dh-meta"><span>5 sa önce</span><span class="sep">•</span><span><svg><use href="#i-cam"/></svg>Video</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--savunma"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Havacılıkta sertifikasyon süreçlerine yeni düzenleme</h3>
+                <div class="dh-meta"><span>8 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--savunma"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Savunma teknolojileri fuarının tarihi duyuruldu</h3>
+                <div class="dh-meta"><span>Dün</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dünya -->
+      <div class="dh-catblock" data-cat-block="dunya">
+        <div class="v2-sechead sec--dunya">
+          <span class="v2-eyebrow">Dış Haberler</span>
+          <div class="v2-titlewrap">
+            <h2 class="v2-title">Dünya</h2>
+            <span class="dh-interest-flag">İlgini çekebilir</span>
+          </div>
+          <div class="v2-tools">
+            <a class="v2-more" href="#">Tümünü gör <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </div>
+        <div class="dh-catblock__grid">
+          <a class="dh-catblock__lead" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--c ph--dunya"></div>
+            <span class="dh-badge badge--dunya">Dünya</span>
+            <h3 class="dh-catblock__lead-title">Örnek başlık: Küresel ticaret rotalarında yeni dengeler konuşuluyor</h3>
+            <p class="dh-catblock__lead-spot">Örnek spot: Uzmanlar, tedarik zincirlerindeki dönüşümün bölgesel iş birliklerini nasıl etkileyeceğini değerlendiriyor.</p>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>2 sa önce</span><span class="sep">•</span><span>5 dk</span><span class="sep">•</span><span>Örnek Ajans</span></div>
+          </a>
+          <div class="dh-catblock__list dh-catblock__list--scroll">
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--dunya"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Uluslararası eğitim değişim programları genişliyor</h3>
+                <div class="dh-meta"><span>3 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--dunya"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Kıyı kentlerinde iklim uyum projeleri hız kazandı</h3>
+                <div class="dh-meta"><span>6 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--dunya"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Bölgesel diplomaside yeni temas turu başlıyor</h3>
+                <div class="dh-meta"><span>9 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--dunya"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Uzay araştırmalarında çok uluslu görev planı</h3>
+                <div class="dh-meta"><span>Dün</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teknoloji -->
+      <div class="dh-catblock" data-cat-block="teknoloji">
+        <div class="v2-sechead sec--teknoloji">
+          <span class="v2-eyebrow">Bilim &amp; Dijital</span>
+          <div class="v2-titlewrap">
+            <h2 class="v2-title">Teknoloji</h2>
+            <span class="dh-interest-flag">İlgini çekebilir</span>
+          </div>
+          <div class="v2-tools">
+            <a class="v2-more" href="#">Tümünü gör <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </div>
+        <div class="dh-catblock__grid">
+          <a class="dh-catblock__lead" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--b ph--teknoloji"></div>
+            <span class="dh-badge badge--teknoloji">Teknoloji</span>
+            <h3 class="dh-catblock__lead-title">Örnek başlık: Açık kaynak yapay zekâ modelleri yaygınlaşıyor</h3>
+            <p class="dh-catblock__lead-spot">Örnek spot: Geliştirici toplulukları, açık modellerin yerelleştirme ve erişilebilirlik üzerindeki etkisini tartışıyor.</p>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>3 sa önce</span><span class="sep">•</span><span>4 dk</span><span class="sep">•</span><span>Örnek Ajans</span></div>
+          </a>
+          <div class="dh-catblock__list dh-catblock__list--scroll">
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--teknoloji"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Yerli oyun stüdyolarından yeni duyurular</h3>
+                <div class="dh-meta"><span>4 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--teknoloji"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Siber güvenlikte farkındalık kampanyası başladı</h3>
+                <div class="dh-meta"><span>7 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--teknoloji"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Akıllı şehir sensör ağlarında ikinci faz</h3>
+                <div class="dh-meta"><span>Dün</span><span class="sep">•</span><span><svg><use href="#i-cam"/></svg>Video</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--teknoloji"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Bulut altyapısında veri yerleşimi tartışması</h3>
+                <div class="dh-meta"><span>Dün</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spor -->
+      <div class="dh-catblock" data-cat-block="spor">
+        <div class="v2-sechead sec--spor">
+          <span class="v2-eyebrow">Saha &amp; Kulis</span>
+          <div class="v2-titlewrap">
+            <h2 class="v2-title">Spor</h2>
+            <span class="dh-interest-flag">İlgini çekebilir</span>
+          </div>
+          <div class="v2-tools">
+            <a class="v2-more" href="#">Tümünü gör <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+        </div>
+        <div class="dh-catblock__grid">
+          <a class="dh-catblock__lead" href="haber-detay-v1.html">
+            <div class="dh-media ph ph--spor"></div>
+            <span class="dh-badge badge--spor">Spor</span>
+            <h3 class="dh-catblock__lead-title">Örnek başlık: Yeni sezon öncesi hazırlık kampları başladı</h3>
+            <p class="dh-catblock__lead-spot">Örnek spot: Takımlar sezon planlamalarını tamamlarken altyapı yatırımları da gündemin üst sıralarında.</p>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>1 sa önce</span><span class="sep">•</span><span>3 dk</span><span class="sep">•</span><span>Örnek Ajans</span></div>
+          </a>
+          <div class="dh-catblock__list dh-catblock__list--scroll">
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--spor"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Genç sporculara burs programı açıklandı</h3>
+                <div class="dh-meta"><span>2 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--c ph--spor"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Kadın futbolunda yayın anlaşması yenilendi</h3>
+                <div class="dh-meta"><span>5 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--spor"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Amatör liglerde tesis yenileme dalgası</h3>
+                <div class="dh-meta"><span>8 sa önce</span></div>
+              </div>
+            </a>
+            <a class="dh-card--compact" href="haber-detay-v1.html">
+              <div class="dh-media ph ph--b ph--spor"></div>
+              <div class="dh-card--compact__body">
+                <h3 class="dh-card--compact__title">Örnek başlık: Basketbolda sezonun fikstürü yayımlandı</h3>
+                <div class="dh-meta"><span>Dün</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9) Veriyle Gündem / İnfografik -->
+  <section class="dh-data-sec dh-section" aria-label="Veriyle Gündem">
+    <div class="dh-container">
+      <div class="v2-sechead sec--navy">
+        <span class="v2-eyebrow">Grafiklerle Arka Plan</span>
+        <div class="v2-titlewrap"><h2 class="v2-title">Veriyle Gündem</h2></div>
+        <div class="v2-tools">
+          <a class="v2-more" href="#">Tüm veri haberleri <svg><use href="#i-arrow-r"/></svg></a>
+        </div>
+        <p class="v2-lead">Grafik ve infografiklerle gündemin arka planı. Tüm görseller temsilidir.</p>
+      </div>
+      <div class="dh-data-grid">
+        <a class="dh-data-card" href="haber-detay-v1.html">
+          <span class="dh-badge badge--ekonomi">İnfografik</span>
+          <h3 class="dh-data-card__title">Örnek veri haberi: Dijital abonelik alışkanlıkları nasıl değişiyor?</h3>
+          <div class="dh-mini-chart" style="--chart-c: var(--cat-ekonomi)" aria-hidden="true">
+            <i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:92%"></i>
+          </div>
+          <span class="dh-data-card__tag">Temsili grafik — Örnek veri</span>
+        </a>
+        <a class="dh-data-card" href="haber-detay-v1.html">
+          <span class="dh-badge badge--dunya">Veri Haberi</span>
+          <h3 class="dh-data-card__title">Örnek veri haberi: Şehirlerde toplu ulaşım kullanımının seyri</h3>
+          <div class="dh-mini-chart dh-mini-chart--line" style="--chart-c: var(--cat-dunya)" aria-hidden="true">
+            <svg viewBox="0 0 200 72" preserveAspectRatio="none" fill="none">
+              <path d="M0 58 C 25 52, 40 60, 60 48 S 100 20, 125 30 S 170 14, 200 10" stroke="var(--cat-dunya)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M0 58 C 25 52, 40 60, 60 48 S 100 20, 125 30 S 170 14, 200 10 V 72 H 0 Z" fill="var(--cat-dunya)" opacity="0.12"/>
+            </svg>
+          </div>
+          <span class="dh-data-card__tag">Temsili grafik — Örnek veri</span>
+        </a>
+        <a class="dh-data-card" href="haber-detay-v1.html">
+          <span class="dh-badge badge--teknoloji">Grafik</span>
+          <h3 class="dh-data-card__title">Örnek veri haberi: Haber tüketiminde format tercihleri</h3>
+          <div class="dh-mini-chart" style="--chart-c: var(--cat-teknoloji)" aria-hidden="true">
+            <i style="height:85%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:52%"></i><i style="height:28%"></i><i style="height:35%"></i>
+          </div>
+          <span class="dh-data-card__tag">Temsili grafik — Örnek veri</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10) Podcast şeridi -->
+  <section class="dh-podcast-sec dh-section v2-dark" aria-label="Podcast" data-carousel>
+    <div class="dh-container">
+      <div class="v2-sechead">
+        <span class="v2-eyebrow">Sesli Yayınlar</span>
+        <div class="v2-titlewrap"><h2 class="v2-title">Dada Podcast</h2></div>
+        <div class="v2-tools">
+          <a class="v2-more" href="podcast-v1.html">Podcast merkezine git <svg><use href="#i-arrow-r"/></svg></a>
+          <div class="dh-scroll-nav">
+            <button type="button" aria-label="Geri kaydır" data-carousel-prev><svg><use href="#i-chev-l"/></svg></button>
+            <button type="button" aria-label="İleri kaydır" data-carousel-next><svg><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <p class="v2-lead">Gündemi dinleyerek takip et.</p>
+      </div>
+
+      <div class="dh-podcast-feature">
+        <div class="dh-podcast-feature__art dh-media ph ph--gundem">
+          <span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div>
+          <p class="dh-podcast-feature__kicker">Günün Sesli Özeti</p>
+          <h3 class="dh-podcast-feature__title">Örnek bölüm: 3 Temmuz — Gündemin öne çıkan başlıkları</h3>
+          <p class="dh-podcast-feature__desc">Örnek açıklama: Editör masasından günün gelişmeleri, 10 dakikalık sesli özet formatında. Bu prototipte ses dosyası bulunmuyor; oynatıcı yalnızca arayüz örneğidir.</p>
+        </div>
+        <div class="dh-player" data-player data-duration="600">
+          <button class="dh-player__btn" type="button" data-player-btn aria-label="Oynat (örnek arayüz)"></button>
+          <div class="dh-player__track">
+            <div class="dh-player__bar"><div class="dh-player__fill" data-player-fill></div></div>
+            <div class="dh-player__time"><span data-player-time>0:00</span><span>10:00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dh-scroll" data-carousel-track>
+        <a class="dh-card--podcast" href="podcast-v1.html">
+          <div class="dh-media ph ph--b ph--navy"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Dada Gündem · Bölüm 42</span>
+            <h3 class="dh-card--podcast__title">Örnek bölüm: Haftanın siyaset kulisi</h3>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>24 dk</span><span class="sep">•</span><span>Dün</span></div>
+            <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="podcast-v1.html">
+          <div class="dh-media ph ph--ekonomi"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Ekonomi Masası · Bölüm 18</span>
+            <h3 class="dh-card--podcast__title">Örnek bölüm: Enerji dönüşümünün maliyeti</h3>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>31 dk</span><span class="sep">•</span><span>2 gün önce</span></div>
+            <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="podcast-v1.html">
+          <div class="dh-media ph ph--c ph--savunma"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Savunma Hattı · Bölüm 9</span>
+            <h3 class="dh-card--podcast__title">Örnek bölüm: İnsansız sistemlerde son durum</h3>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>27 dk</span><span class="sep">•</span><span>4 gün önce</span></div>
+            <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="podcast-v1.html">
+          <div class="dh-media ph ph--b ph--teknoloji"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Dada Tekno · Bölüm 27</span>
+            <h3 class="dh-card--podcast__title">Örnek bölüm: Açık kaynak modeller ne vadediyor?</h3>
+            <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>22 dk</span><span class="sep">•</span><span>5 gün önce</span></div>
+            <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11) Dada Doğruluyor -->
+  <section class="dh-verify-sec dh-section" aria-label="Dada Doğruluyor">
+    <div class="dh-container">
+      <div class="v2-sechead">
+        <span class="v2-eyebrow">Teyit Masası</span>
+        <div class="v2-titlewrap"><h2 class="v2-title">Dada Doğruluyor</h2></div>
+        <div class="v2-tools">
+          <a class="v2-more" href="#">Tüm doğrulamalar <svg><use href="#i-arrow-r"/></svg></a>
+        </div>
+        <p class="v2-lead">Dolaşımdaki iddiaların doğrulama durumu. Tüm örnekler temsilidir.</p>
+      </div>
+      <div class="dh-verify-grid">
+        <a class="dh-card--verify" href="haber-detay-v1.html">
+          <span class="dh-verify-status verify--dogru"><svg><use href="#i-check"/></svg>Doğru</span>
+          <h3 class="dh-card--verify__claim">Örnek iddia: "Dijital okuryazarlık dersi pilot müfredata eklendi"</h3>
+          <p class="dh-card--verify__note">Örnek değerlendirme: İddia, resmi duyuru metniyle uyumlu; pilot uygulama kapsamı sınırlı sayıda okulu içeriyor.</p>
+          <div class="dh-meta"><span>Örnek Editör</span><span class="sep">•</span><span>Bugün</span></div>
+        </a>
+        <a class="dh-card--verify" href="haber-detay-v1.html">
+          <span class="dh-verify-status verify--yanlis"><svg><use href="#i-x-mark"/></svg>Yanlış</span>
+          <h3 class="dh-card--verify__claim">Örnek iddia: "Toplu ulaşımda gece seferleri tamamen kaldırıldı"</h3>
+          <p class="dh-card--verify__note">Örnek değerlendirme: Yayımlanan tarifelere göre gece seferleri kaldırılmadı; yalnızca bazı hatlarda saat düzenlemesi yapıldı.</p>
+          <div class="dh-meta"><span>Örnek Editör</span><span class="sep">•</span><span>Dün</span></div>
+        </a>
+        <a class="dh-card--verify" href="haber-detay-v1.html">
+          <span class="dh-verify-status verify--eksik"><svg><use href="#i-alert"/></svg>Eksik Bağlam</span>
+          <h3 class="dh-card--verify__claim">Örnek iddia: "Yeni destek programı tüm işletmeleri kapsıyor"</h3>
+          <p class="dh-card--verify__note">Örnek değerlendirme: Program duyurusu gerçek; ancak kapsam yalnızca belirli ölçek ve sektörlerle sınırlı tutuluyor.</p>
+          <div class="dh-meta"><span>Örnek Editör</span><span class="sep">•</span><span>2 gün önce</span></div>
+        </a>
+        <a class="dh-card--verify" href="haber-detay-v1.html">
+          <span class="dh-verify-status verify--belirsiz"><svg><use href="#i-help"/></svg>Doğrulanamadı</span>
+          <h3 class="dh-card--verify__claim">Örnek iddia: "Sosyal medyada paylaşılan görüntü bu haftaya ait"</h3>
+          <p class="dh-card--verify__note">Örnek değerlendirme: Görüntünün tarihi ve konumu bağımsız kaynaklarla teyit edilemedi; inceleme sürüyor.</p>
+          <div class="dh-meta"><span>Örnek Editör</span><span class="sep">•</span><span>3 gün önce</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12) Bülten -->
+  <section class="dh-section" aria-label="Bülten">
+    <div class="dh-container">
+      <div class="dh-newsletter">
+        <div>
+          <h2 class="dh-newsletter__title">Gündem her sabah <em>e-postanda</em></h2>
+          <p class="dh-newsletter__desc">Örnek bülten kutusu: Günlük Dada Özet ve ilgi alanına göre tematik bültenler. Bu prototipte kayıt alınmaz.</p>
+          <div class="dh-newsletter__types">
+            <span class="dh-newsletter__type">Günlük Dada Özet</span>
+            <span class="dh-newsletter__type">Ekonomi Bülteni</span>
+            <span class="dh-newsletter__type">Savunma Bülteni</span>
+            <span class="dh-newsletter__type">Teknoloji Bülteni</span>
+          </div>
+        </div>
+        <form class="dh-newsletter__form" data-newsletter>
+          <div class="dh-newsletter__row">
+            <input class="dh-newsletter__input" type="email" placeholder="E-posta adresin" aria-label="E-posta adresi" required>
+            <button class="dh-btn" type="submit">Abone Ol</button>
+          </div>
+          <p class="dh-newsletter__note">Örnek form — gönderim yapılmaz, veri saklanmaz.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 13) Footer -->
+<footer class="dh-footer">
+  <div class="dh-container">
+    <div class="dh-footer__grid">
+      <div>
+        <a class="dh-logo" href="index-v2.html">Dada<b>Haber</b></a>
+        <p class="dh-footer__about">Örnek tanıtım metni: Hızlı, doğrulanabilir ve kişiselleştirilebilir haber deneyimi için tasarlanan yeni nesil haber platformu prototipi.</p>
+        <div class="dh-footer__social">
+          <a href="#" aria-label="X"><svg><use href="#i-social-x"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#i-social-yt"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg><use href="#i-social-ig"/></svg></a>
+          <a href="#" aria-label="RSS"><svg><use href="#i-rss"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="dh-footer__title">Kategoriler</p>
+        <div class="dh-footer__links">
+          <a href="index-v2.html">Gündem</a>
+          <a href="#">Ekonomi</a>
+          <a href="kategori-savunma-v1.html">Savunma</a>
+          <a href="#">Dünya</a>
+          <a href="#">Teknoloji</a>
+          <a href="#">Spor</a>
+        </div>
+      </div>
+      <div>
+        <p class="dh-footer__title">Formatlar</p>
+        <div class="dh-footer__links">
+          <a href="video-v1.html">Video</a>
+          <a href="podcast-v1.html">Podcast</a>
+          <a href="#">Dada Doğruluyor</a>
+          <a href="#">Veriyle Gündem</a>
+          <a href="#">Foto Fokus</a>
+        </div>
+      </div>
+      <div>
+        <p class="dh-footer__title">Kurumsal</p>
+        <div class="dh-footer__links">
+          <a href="#">Hakkımızda</a>
+          <a href="#">Yayın İlkeleri</a>
+          <a href="#">İletişim</a>
+          <a href="#">Gizlilik ve Çerezler</a>
+        </div>
+      </div>
+    </div>
+    <div class="dh-footer__bottom">
+      <span class="dh-proto-note">Bu sayfa örnek içerik barındıran tasarım prototipidir — haber, veri ve kaynaklar temsilidir.</span>
+      <span>© 2026 Dada Haber (prototip)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 14) Mobil alt navigasyon -->
+<nav class="dh-bottomnav" aria-label="Alt navigasyon">
+  <a class="is-active" href="index-v2.html"><svg><use href="#i-home"/></svg>Ana Sayfa</a>
+  <a href="#"><svg><use href="#i-bolt"/></svg>Son Dakika</a>
+  <a href="video-v1.html"><svg><use href="#i-cam"/></svg>Video</a>
+  <a href="#" data-drawer-open><svg><use href="#i-grid"/></svg>Kategoriler</a>
+  <a href="#"><svg><use href="#i-user"/></svg>Profil</a>
+</nav>
+
+<script src="assets/js/dh-ui.js"></script>
+</body>
+</html>

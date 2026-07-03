@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcast — Dada Haber (Tasarım Prototipi)</title>
+  <meta name="description" content="Dada Haber podcast merkezi prototipi — örnek içerik.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/dh-tokens.css">
+  <link rel="stylesheet" href="assets/css/dh-ui.css">
+  <style>
+    /* Sayfaya özel: bölüm listesi satırı */
+    .dh-eprow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--dh-surface);
+      border: 1px solid var(--dh-border);
+      border-radius: var(--radius-lg);
+      transition: box-shadow 0.2s var(--ease-out);
+    }
+    .dh-eprow:hover { box-shadow: var(--shadow-2); color: inherit; }
+    .dh-eprow .dh-media {
+      width: 64px;
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .dh-eprow__body { display: grid; gap: 3px; min-width: 0; flex: 1; }
+    .dh-eprow__title {
+      font-family: var(--font-display);
+      font-size: var(--fs-base);
+      font-weight: 700;
+      line-height: var(--lh-snug);
+    }
+    .dh-eprow:hover .dh-eprow__title { color: var(--dh-accent-ink); }
+    .dh-eprow .dh-listenbtn { flex-shrink: 0; }
+    @media (max-width: 560px) {
+      .dh-eprow { flex-wrap: wrap; }
+      .dh-eprow .dh-listenbtn { margin-left: 80px; margin-top: -6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- İkon sprite -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-social-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.3 3H20l-5.9 6.8L21 21h-5.5l-4.3-5.6L6.3 21H3.5l6.3-7.3L3 3h5.6l3.9 5.2L17.3 3Zm-1 16.2h1.5L7.8 4.7H6.2l10.1 14.5Z"/></symbol>
+  <symbol id="i-social-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2L10 15.2Z"/></symbol>
+  <symbol id="i-social-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- Topbar -->
+<div class="dh-topbar">
+  <div class="dh-container">
+    <span class="dh-topbar__date">3 Temmuz 2026, Cuma</span>
+    <span class="dh-topbar__item">İstanbul <strong>27°</strong> az bulutlu</span>
+    <ul class="dh-topbar__list">
+      <li class="dh-topbar__item">Dolar <strong>41,26</strong> <span class="dh-topbar__up">▲</span></li>
+      <li class="dh-topbar__item">Euro <strong>44,80</strong> <span class="dh-topbar__down">▼</span></li>
+      <li class="dh-topbar__item">Altın (gr) <strong>3.140</strong> <span class="dh-topbar__up">▲</span></li>
+      <li><span class="dh-topbar__tag">Örnek veri</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="dh-header" data-header>
+  <div class="dh-container dh-header__inner">
+    <a class="dh-logo" href="index.html">Dada<b>Haber</b></a>
+    <nav class="dh-nav" aria-label="Ana menü">
+      <ul class="dh-nav__list">
+        <li><a class="dh-nav__link" href="index.html">Gündem</a></li>
+        <li><a class="dh-nav__link" href="#">Siyaset</a></li>
+        <li><a class="dh-nav__link" href="#">Ekonomi</a></li>
+        <li><a class="dh-nav__link" href="#">Dünya</a></li>
+        <li><a class="dh-nav__link" href="kategori-savunma-v1.html">Savunma</a></li>
+        <li><a class="dh-nav__link" href="#">Teknoloji</a></li>
+        <li><a class="dh-nav__link" href="#">Spor</a></li>
+        <li><a class="dh-nav__link" href="#">Kültür</a></li>
+        <li><a class="dh-nav__link" href="video-v1.html">Video</a></li>
+        <li><a class="dh-nav__link is-active" href="podcast-v1.html">Podcast</a></li>
+        <li><a class="dh-nav__link" href="#">Daha Fazla</a></li>
+      </ul>
+    </nav>
+    <div class="dh-header__actions">
+      <button class="dh-iconbtn" type="button" aria-label="Ara"><svg><use href="#i-search"/></svg></button>
+      <button class="dh-iconbtn" type="button" aria-label="Tema değiştir" data-theme-toggle><svg><use href="#i-moon"/></svg></button>
+      <a class="dh-listen-cta" href="podcast-v1.html"><svg><use href="#i-headphones"/></svg>Haber Dinle</a>
+      <button class="dh-iconbtn dh-burger" type="button" aria-label="Menüyü aç" aria-expanded="false" data-drawer-open><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobil menü çekmecesi -->
+<div class="dh-drawer" data-drawer>
+  <div class="dh-drawer__scrim" data-drawer-close></div>
+  <div class="dh-drawer__panel" role="dialog" aria-label="Menü">
+    <div class="dh-drawer__head">
+      <a class="dh-logo" href="index.html">Dada<b>Haber</b></a>
+      <button class="dh-iconbtn" type="button" aria-label="Menüyü kapat" data-drawer-close><svg><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Mobil menü">
+      <a class="dh-drawer__link" href="index.html"><i style="--cat:var(--cat-gundem)"></i>Gündem</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-siyaset)"></i>Siyaset</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-ekonomi)"></i>Ekonomi</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-dunya)"></i>Dünya</a>
+      <a class="dh-drawer__link" href="kategori-savunma-v1.html"><i style="--cat:var(--cat-savunma)"></i>Savunma</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-teknoloji)"></i>Teknoloji</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-spor)"></i>Spor</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-kultur)"></i>Kültür</a>
+      <a class="dh-drawer__link" href="video-v1.html"><i style="--cat:var(--dh-accent)"></i>Video</a>
+      <a class="dh-drawer__link" href="podcast-v1.html"><i style="--cat:var(--dh-navy)"></i>Podcast</a>
+      <a class="dh-drawer__link" href="#"><i style="--cat:var(--cat-dogrulama-vurgu)"></i>Dada Doğruluyor</a>
+    </nav>
+    <p class="dh-drawer__foot">Bu sayfa örnek içerik barındıran tasarım prototipidir.</p>
+  </div>
+</div>
+
+<main>
+
+  <!-- Sayfa başlığı + Günün Sesli Özeti -->
+  <section class="dh-section" aria-label="Podcast" style="padding-bottom: 0">
+    <div class="dh-container">
+      <header class="dh-pagehead sec--navy" style="padding-top: 0; margin-bottom: var(--space-5)">
+        <p class="dh-pagehead__kicker" style="--sec-c: var(--dh-navy)">Format</p>
+        <h1 class="dh-pagehead__title">Dada Podcast</h1>
+        <p class="dh-pagehead__desc">Örnek açıklama: Günün sesli özeti ve tematik programlar. Bu prototipte ses dosyası bulunmaz; oynatıcılar yalnızca arayüz örneğidir.</p>
+      </header>
+
+      <div class="dh-podcast-feature">
+        <div class="dh-podcast-feature__art dh-media ph ph--gundem">
+          <span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div>
+          <p class="dh-podcast-feature__kicker">Günün Sesli Özeti</p>
+          <h2 class="dh-podcast-feature__title">Örnek bölüm: 3 Temmuz — Gündemin öne çıkan başlıkları</h2>
+          <p class="dh-podcast-feature__desc">Örnek açıklama: Editör masasından günün gelişmeleri, 10 dakikalık sesli özet formatında. Her sabah 08:00'de yayında.</p>
+        </div>
+        <div class="dh-player" data-player data-duration="600">
+          <button class="dh-player__btn" type="button" data-player-btn aria-label="Oynat (örnek arayüz)"></button>
+          <div class="dh-player__track">
+            <div class="dh-player__bar"><div class="dh-player__fill" data-player-fill></div></div>
+            <div class="dh-player__time"><span data-player-time>0:00</span><span>10:00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programlar -->
+  <section class="dh-section" aria-label="Programlar" data-carousel>
+    <div class="dh-container">
+      <div class="dh-sechead sec--navy">
+        <h2 class="dh-sechead__title">Programlar</h2>
+        <p class="dh-sechead__sub">Düzenli yayınlanan tematik podcast serileri.</p>
+        <div class="dh-scroll-nav">
+          <button type="button" aria-label="Geri kaydır" data-carousel-prev><svg><use href="#i-chev-l"/></svg></button>
+          <button type="button" aria-label="İleri kaydır" data-carousel-next><svg><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+      <div class="dh-scroll" data-carousel-track style="grid-auto-columns: min(300px, 80vw)">
+        <a class="dh-card--podcast" href="#">
+          <div class="dh-media ph ph--b ph--navy"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Haftalık · 42 bölüm</span>
+            <h3 class="dh-card--podcast__title">Dada Gündem</h3>
+            <p style="font-size: var(--fs-xs); color: var(--dh-ink-soft)">Örnek: Haftanın siyaset ve gündem kulisi.</p>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="#">
+          <div class="dh-media ph ph--ekonomi"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Haftalık · 18 bölüm</span>
+            <h3 class="dh-card--podcast__title">Ekonomi Masası</h3>
+            <p style="font-size: var(--fs-xs); color: var(--dh-ink-soft)">Örnek: Ekonomi gündeminin arka planı.</p>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="#">
+          <div class="dh-media ph ph--c ph--savunma"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">İki haftada bir · 9 bölüm</span>
+            <h3 class="dh-card--podcast__title">Savunma Hattı</h3>
+            <p style="font-size: var(--fs-xs); color: var(--dh-ink-soft)">Örnek: Savunma sanayisi ve güvenlik başlıkları.</p>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="#">
+          <div class="dh-media ph ph--b ph--teknoloji"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Haftalık · 27 bölüm</span>
+            <h3 class="dh-card--podcast__title">Dada Tekno</h3>
+            <p style="font-size: var(--fs-xs); color: var(--dh-ink-soft)">Örnek: Teknoloji dünyasından gelişmeler.</p>
+          </div>
+        </a>
+        <a class="dh-card--podcast" href="#">
+          <div class="dh-media ph ph--kultur"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dh-card--podcast__body">
+            <span class="dh-card--podcast__ep">Aylık · 12 bölüm</span>
+            <h3 class="dh-card--podcast__title">Kültür Rotası</h3>
+            <p style="font-size: var(--fs-xs); color: var(--dh-ink-soft)">Örnek: Sahne, sinema ve edebiyat sohbetleri.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Son bölümler -->
+  <section class="dh-section" aria-label="Son bölümler" style="padding-top: 0">
+    <div class="dh-container">
+      <div class="dh-article-layout">
+        <div>
+          <div class="dh-sechead sec--navy">
+            <h2 class="dh-sechead__title">Son Bölümler</h2>
+            <a class="dh-sechead__more" href="#">Arşiv <svg><use href="#i-arrow-r"/></svg></a>
+          </div>
+          <div style="display: grid; gap: var(--space-3)">
+            <a class="dh-eprow" href="#">
+              <div class="dh-media ph ph--b ph--navy"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="dh-eprow__body">
+                <span class="dh-card--podcast__ep">Dada Gündem · Bölüm 42</span>
+                <h3 class="dh-eprow__title">Örnek bölüm: Haftanın siyaset kulisi</h3>
+                <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>24 dk</span><span class="sep">•</span><span>Dün</span></div>
+              </div>
+              <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+            </a>
+            <a class="dh-eprow" href="#">
+              <div class="dh-media ph ph--gundem"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="dh-eprow__body">
+                <span class="dh-card--podcast__ep">Günün Sesli Özeti · 2 Temmuz</span>
+                <h3 class="dh-eprow__title">Örnek bölüm: Perşembe gündeminin özeti</h3>
+                <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>10 dk</span><span class="sep">•</span><span>Dün</span></div>
+              </div>
+              <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+            </a>
+            <a class="dh-eprow" href="#">
+              <div class="dh-media ph ph--ekonomi"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="dh-eprow__body">
+                <span class="dh-card--podcast__ep">Ekonomi Masası · Bölüm 18</span>
+                <h3 class="dh-eprow__title">Örnek bölüm: Enerji dönüşümünün maliyeti</h3>
+                <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>31 dk</span><span class="sep">•</span><span>2 gün önce</span></div>
+              </div>
+              <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+            </a>
+            <a class="dh-eprow" href="#">
+              <div class="dh-media ph ph--c ph--savunma"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="dh-eprow__body">
+                <span class="dh-card--podcast__ep">Savunma Hattı · Bölüm 9</span>
+                <h3 class="dh-eprow__title">Örnek bölüm: İnsansız sistemlerde son durum</h3>
+                <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>27 dk</span><span class="sep">•</span><span>4 gün önce</span></div>
+              </div>
+              <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+            </a>
+            <a class="dh-eprow" href="#">
+              <div class="dh-media ph ph--b ph--teknoloji"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="dh-eprow__body">
+                <span class="dh-card--podcast__ep">Dada Tekno · Bölüm 27</span>
+                <h3 class="dh-eprow__title">Örnek bölüm: Açık kaynak modeller ne vadediyor?</h3>
+                <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>22 dk</span><span class="sep">•</span><span>5 gün önce</span></div>
+              </div>
+              <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+            </a>
+            <a class="dh-eprow" href="#">
+              <div class="dh-media ph ph--kultur"><span class="dh-card--podcast__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="dh-eprow__body">
+                <span class="dh-card--podcast__ep">Kültür Rotası · Bölüm 12</span>
+                <h3 class="dh-eprow__title">Örnek bölüm: Yaz sezonunun sahne yapımları</h3>
+                <div class="dh-meta"><span><svg><use href="#i-clock"/></svg>35 dk</span><span class="sep">•</span><span>1 hafta önce</span></div>
+              </div>
+              <button class="dh-listenbtn" type="button" data-listen><svg><use href="#i-play"/></svg><span>Dinle</span></button>
+            </a>
+          </div>
+        </div>
+
+        <aside class="dh-aside">
+          <div class="dh-aside__box">
+            <p class="dh-aside__title">Nasıl Dinlenir?</p>
+            <p style="font-size: var(--fs-sm); color: var(--dh-ink-soft); margin-bottom: var(--space-3)">Örnek açıklama: Bölümler site içinden ve podcast platformlarından dinlenebilir (temsili bağlantılar).</p>
+            <div class="dh-tags">
+              <a class="dh-tag" href="#">Örnek Platform 1</a>
+              <a class="dh-tag" href="#">Örnek Platform 2</a>
+              <a class="dh-tag" href="#">RSS</a>
+            </div>
+          </div>
+          <div class="dh-aside__box">
+            <p class="dh-aside__title">En Çok Dinlenen</p>
+            <a class="dh-card--text" href="#">
+              <span class="dh-card--text__no">1</span>
+              <span class="dh-card--text__body"><span class="dh-card--text__title">Örnek bölüm: Seçmen davranışı üzerine söyleşi</span></span>
+            </a>
+            <a class="dh-card--text" href="#">
+              <span class="dh-card--text__no">2</span>
+              <span class="dh-card--text__body"><span class="dh-card--text__title">Örnek bölüm: Enflasyon kavramları rehberi</span></span>
+            </a>
+            <a class="dh-card--text" href="#">
+              <span class="dh-card--text__no">3</span>
+              <span class="dh-card--text__body"><span class="dh-card--text__title">Örnek bölüm: Milli muharip uçak dosyası</span></span>
+            </a>
+            <a class="dh-card--text" href="#">
+              <span class="dh-card--text__no">4</span>
+              <span class="dh-card--text__body"><span class="dh-card--text__title">Örnek bölüm: Dijital güvenlik alışkanlıkları</span></span>
+            </a>
+          </div>
+          <div class="dh-adslot"><span>Reklam Alanı — Örnek</span><small>300×250 · yer tutucu</small></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bülten -->
+  <section class="dh-section" aria-label="Bülten" style="padding-top: 0">
+    <div class="dh-container">
+      <div class="dh-newsletter">
+        <div>
+          <h2 class="dh-newsletter__title">Yeni bölümler <em>e-postanda</em></h2>
+          <p class="dh-newsletter__desc">Örnek bülten kutusu: Yeni podcast bölümleri yayınlandığında haber ver. Bu prototipte kayıt alınmaz.</p>
+        </div>
+        <form class="dh-newsletter__form" data-newsletter>
+          <div class="dh-newsletter__row">
+            <input class="dh-newsletter__input" type="email" placeholder="E-posta adresin" aria-label="E-posta adresi" required>
+            <button class="dh-btn dh-btn--navy" type="submit">Abone Ol</button>
+          </div>
+          <p class="dh-newsletter__note">Örnek form — gönderim yapılmaz, veri saklanmaz.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="dh-footer" style="margin-top: 0">
+  <div class="dh-container">
+    <div class="dh-footer__grid">
+      <div>
+        <a class="dh-logo" href="index.html">Dada<b>Haber</b></a>
+        <p class="dh-footer__about">Örnek tanıtım metni: Hızlı, doğrulanabilir ve kişiselleştirilebilir haber deneyimi için tasarlanan yeni nesil haber platformu prototipi.</p>
+        <div class="dh-footer__social">
+          <a href="#" aria-label="X"><svg><use href="#i-social-x"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#i-social-yt"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg><use href="#i-social-ig"/></svg></a>
+          <a href="#" aria-label="RSS"><svg><use href="#i-rss"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="dh-footer__title">Kategoriler</p>
+        <div class="dh-footer__links">
+          <a href="index.html">Gündem</a>
+          <a href="#">Ekonomi</a>
+          <a href="kategori-savunma-v1.html">Savunma</a>
+          <a href="#">Dünya</a>
+          <a href="#">Teknoloji</a>
+          <a href="#">Spor</a>
+        </div>
+      </div>
+      <div>
+        <p class="dh-footer__title">Formatlar</p>
+        <div class="dh-footer__links">
+          <a href="video-v1.html">Video</a>
+          <a href="podcast-v1.html">Podcast</a>
+          <a href="#">Dada Doğruluyor</a>
+          <a href="#">Veriyle Gündem</a>
+          <a href="#">Foto Fokus</a>
+        </div>
+      </div>
+      <div>
+        <p class="dh-footer__title">Kurumsal</p>
+        <div class="dh-footer__links">
+          <a href="#">Hakkımızda</a>
+          <a href="#">Yayın İlkeleri</a>
+          <a href="#">İletişim</a>
+          <a href="#">Gizlilik ve Çerezler</a>
+        </div>
+      </div>
+    </div>
+    <div class="dh-footer__bottom">
+      <span class="dh-proto-note">Bu sayfa örnek içerik barındıran tasarım prototipidir — haber, veri ve kaynaklar temsilidir.</span>
+      <span>© 2026 Dada Haber (prototip)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobil alt navigasyon -->
+<nav class="dh-bottomnav" aria-label="Alt navigasyon">
+  <a href="index.html"><svg><use href="#i-home"/></svg>Ana Sayfa</a>
+  <a href="#"><svg><use href="#i-bolt"/></svg>Son Dakika</a>
+  <a href="video-v1.html"><svg><use href="#i-cam"/></svg>Video</a>
+  <a href="#" data-drawer-open><svg><use href="#i-grid"/></svg>Kategoriler</a>
+  <a href="#"><svg><use href="#i-user"/></svg>Profil</a>
+</nav>
+
+<script src="assets/js/dh-ui.js"></script>
+</body>
+</html>

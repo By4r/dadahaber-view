@@ -1,0 +1,116 @@
+/* ============================================================
+   Dada Haber — Design Tokens (dh-tokens.css)
+   Açık tema varsayılan; html[data-theme="dark"] bloğu faz 2
+   için hazırlık olarak tanımlı.
+   ============================================================ */
+
+:root {
+  /* ---------- Marka ---------- */
+  --dh-navy: #0F1E3D;        /* ana marka: gece mavisi */
+  --dh-navy-deep: #0A1730;
+  --dh-accent: #E0202C;      /* vurgu: canlı kırmızı */
+  --dh-accent-ink: #B5121D;  /* açık zeminde metin olarak kırmızı */
+  --dh-accent-soft: #FDECEB;
+  --dh-accent-alt: #2563EB;  /* alternatif vurgu: elektrik mavisi (hazır) */
+
+  /* ---------- Nötr skala ---------- */
+  --dh-bg: #F6F7F9;
+  --dh-surface: #FFFFFF;
+  --dh-surface-2: #EEF1F5;
+  --dh-border: #E3E7ED;
+  --dh-border-strong: #C9D1DC;
+  --dh-ink: #141B28;
+  --dh-ink-soft: #4A5464;
+  --dh-ink-mute: #7E8896;
+  --dh-inverse: #FFFFFF;
+
+  /* ---------- Kategori renkleri ---------- */
+  --cat-gundem: #E0202C;
+  --cat-siyaset: #8E1F3F;
+  --cat-ekonomi: #17854A;
+  --cat-dunya: #2563EB;
+  --cat-savunma: #1F5C46;
+  --cat-teknoloji: #6229CE;
+  --cat-spor: #E0640F;
+  --cat-kultur: #C2337A;
+  --cat-saglik: #3E9E66;
+  --cat-dogrulama: #16181D;
+  --cat-dogrulama-vurgu: #F5C518;
+
+  /* Doğrulama durum renkleri */
+  --verify-dogru: #17854A;
+  --verify-yanlis: #D31E2A;
+  --verify-eksik: #B97A08;
+  --verify-belirsiz: #6B7482;
+  --verify-guncel: #2563EB;
+
+  /* ---------- Tipografi ---------- */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Gövde 16–18px, başlıklar clamp ile akışkan */
+  --fs-2xs: 0.6875rem;                                   /* 11 — etiket */
+  --fs-xs: 0.75rem;                                      /* 12 — meta   */
+  --fs-sm: 0.875rem;                                     /* 14          */
+  --fs-base: 1rem;                                       /* 16          */
+  --fs-md: 1.0625rem;                                    /* 17 — gövde  */
+  --fs-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);     /* kart başlık */
+  --fs-xl: clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem);  /* blok başlık */
+  --fs-2xl: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);   /* sayfa başlık*/
+  --fs-hero: clamp(1.75rem, 1.3rem + 2.2vw, 2.875rem);   /* manşet      */
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.28;
+  --lh-body: 1.65;
+
+  --track-caps: 0.08em;      /* uppercase etiketler */
+
+  /* ---------- Ritim ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --shadow-1: 0 1px 2px rgba(15, 30, 61, 0.06);
+  --shadow-2: 0 4px 14px rgba(15, 30, 61, 0.08);
+  --shadow-3: 0 12px 32px rgba(15, 30, 61, 0.14);
+
+  --container: 1280px;
+  --header-h: 64px;
+  --header-h-compact: 52px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* ------------------------------------------------------------
+   Koyu tema — FAZ 2 hazırlığı (token seviyesi).
+   Tam görsel uygulama ve ince ayar faz 2'de yapılacak.
+   ------------------------------------------------------------ */
+html[data-theme="dark"] {
+  --dh-bg: #0C1220;
+  --dh-surface: #131B2C;
+  --dh-surface-2: #1B2436;
+  --dh-border: #26304A;
+  --dh-border-strong: #35415E;
+  --dh-ink: #EDF0F5;
+  --dh-ink-soft: #AAB4C4;
+  --dh-ink-mute: #75808F;
+  --dh-inverse: #0C1220;
+  --dh-accent-ink: #FF5A63;
+  --dh-accent-soft: #33161B;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
